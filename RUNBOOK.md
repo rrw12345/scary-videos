@@ -95,7 +95,10 @@ Takes 12 to 18 minutes. Run it in the background and wait in steps of under 10 m
   the video link in `media`, the description in `text`, and `youtubeData`: title, type `short`, privacy `public`, category `ENTERTAINMENT`,
   `madeForKids` false, `isAiGeneratedContent` true, tags. If 16:00 is under 15 minutes away or past, use 20 minutes from now, but never after 17:00.
   Then call `getScheduledPosts` for today to confirm it is there once, with the video attached. Never create it twice.
-- Title: under 80 characters, a hook, then `| Part N of 3`.
+- **Hashtags in the title (the user asked for this):** end every title with 2 or 3 short hashtags that truly fit the story, such as `#scary #storytime #shorts`,
+  `#mystery #storytime #shorts`, `#plottwist`, `#scifi`, `#funny`. Never a trending tag that has nothing to do with the video. Hook first, tags last,
+  whole title at most 100 characters. Put 3 to 5 fitting hashtags in the description too.
+- Title: under 70 characters before the hashtags, a hook, then `| Part N of 3`.
 - Change the tags, hashtags and wording below to fit the kind of story. For true stories say "True story" instead of "Fiction".
 - Description: 1 to 2 line teaser, then the story name and part, then "An original scary story. Fiction. Story, narration and animation made with AI.",
   then `#scarystories #horrorstory #shorts`.
