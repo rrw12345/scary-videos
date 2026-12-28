@@ -1,5 +1,6 @@
 """python3 sound.py episodes/NAME -> mix.wav. Cues in story.json: [line, seconds_after_line_start, type, gain]
-types: hit click swell creak thud crack ring slam bang; swell gain ~.1, others ~.3-.5"""
+types: hit click swell creak thud crack ring slam bang rain ding splash;
+Optional "mood":"curious" adds a light plucked tune (until line "music_until") and softens the drone. swell gain ~.1, others ~.3-.5"""
 import sys,json,numpy as np,soundfile as sf
 from scipy.signal import butter,sosfilt,resample_poly,fftconvolve
 D=sys.argv[1];ep=json.load(open(D+"/story.json"));tl=json.load(open(D+"/tl.json"))
@@ -9,6 +10,8 @@ env=np.interp(t,[0,.4,E*.4,E*.8,E-.5,E-.1,N/SR],[.5,.6,.8,1,1.2,.12,.1])
 for c in(0,1):
     d=sum(a*np.sin(2*np.pi*f*(1+.0015*c)*t+c+k) for k,(f,a) in enumerate([(55,.5),(82.6,.3),(110.4,.28),(116.7,.16),(164.6,.09),(233.5,.05)]))*(.8+.2*np.sin(2*np.pi*.07*t+c))
     w=bp(r.standard_normal(N),180,900)*(.55+.45*np.sin(2*np.pi*.11*t+1.5*c)*np.sin(2*np.pi*.043*t));L[:,c]=(.085*d+.075*w)*env
+MOOD=ep.get("mood")
+if MOOD=="curious":L*=.4
 def add(x,at,g,pan=.5):
     i=max(0,int(at*SR));n=min(len(x),N-i)
     if n>0:L[i:i+n,0]+=x[:n]*g*(1.4*(1-pan))**.5;L[i:i+n,1]+=x[:n]*g*(1.4*pan)**.5
@@ -27,7 +30,15 @@ def ring():x=T(1.6);return(np.sin(2*np.pi*440*x)+np.sin(2*np.pi*480*x))*.25*(np.
 def slam():x=T(.9);return thud_pad(.9)+.9*bp(nz(x),80,1800)*np.exp(-x*16)
 def thud_pad(d):y=np.zeros(int(d*SR));q=thud();y[:len(q)]=q;return y
 def bang():x=T(.7);return thud_pad(.7)+.35*sum(np.sin(2*np.pi*f*x)*np.exp(-x*12) for f in(610,1130,1790))
-F=dict(hit=hit,click=click,swell=swell,creak=creak,thud=thud,crack=crack,ring=ring,slam=slam,bang=bang)
+def rain(d=5.5):x=T(d);return bp(nz(x),900,7000)*.5*np.minimum(1,x/.15)*np.minimum(1,(d-x)/1.2)
+def ding():x=T(1.8);return sum(a*np.sin(2*np.pi*f*x)*np.exp(-x*q) for f,a,q in((1046,.6,2.6),(2093,.25,4),(3140,.1,7)))
+def splash():x=T(.6);return bp(nz(x),400,5000)*np.exp(-x*9)
+F=dict(rain=rain,ding=ding,splash=splash,hit=hit,click=click,swell=swell,creak=creak,thud=thud,crack=crack,ring=ring,slam=slam,bang=bang)
+if MOOD=="curious":   # soft plucks, A minor pentatonic with a slow bass note
+    stop=tl[ep.get("music_until",len(tl)-1)]["start"];b=.27;seq=[57,64,69,72,67,64,60,64,55,62,67,71,67,62,59,62]
+    for i in range(int(stop/b)):
+        if i%8 in(5,):continue
+        f=440*2**((seq[i%16]+(12 if i%32>=16 and i%4==2 else 0)-69)/12);x=T(.7);add((np.sin(2*np.pi*f*x)+.35*np.sin(4*np.pi*f*x)*np.exp(-x*9)+.12*np.sin(8*np.pi*f*x)*np.exp(-x*18))*np.exp(-x*6)*np.minimum(1,x/.004),.1+i*b,.085,.35+.3*(i%2))
 for ln,off,k,g in ep.get("cues",[]):add(F[k](),tl[ln]["start"]+off,g,.5)
 add(hit(),.02,.42);add(hit(3),E-.12,.5)
 for x in tl:   # the part of a line after "phone_from" sounds like it comes down a phone

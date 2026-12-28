@@ -6,7 +6,7 @@ There are two slots, each run by its own scheduled task. The task's message says
 |---|---|---|
 | Goes public | 18:00 America/Chicago, every day | 16:00 America/Chicago, Monday to Friday |
 | Uploads through | Windsor (1 upload a day) | Metricool (20 posts a month at most) |
-| Stories | singles or 3-parters, uses `ready` and `evening_next` | **singles only**, ignores `ready` and `evening_next` |
+| Stories | singles or 3-parters, uses `ready` and `evening_next` | **Mon-Tue: one 2-part story. Wed-Fri: a new 3-part story.** Uses `afternoon_next`, ignores `ready` and `evening_next` |
 | Video link | `bash publish_file.sh episodes/NAME` | `bash publish_file.sh episodes/NAME afternoon` |
 
 Every entry in `posted` has a `slot`. Both slots share `past_stories`, so the two never tell the same kind of story twice in a row.
@@ -29,8 +29,12 @@ Style: original blocky 3D characters, fast narrator, captions, spooky sound.
 
 ## 1. Work out what is due
 Read `state.json`. If `posted` already has today's date (America/Chicago) **for your slot**, stop: today is done.
-Afternoon slot: also stop if `posted` already has 20 `afternoon` entries this calendar month.
-`evening_next` says which (evening only; afternoon always starts a new single story) story and part to make. `"story": "NEW"` means invent a new story and plan all 3 parts first.
+Afternoon slot, the user's weekly pattern: Monday part 1 of 2, Tuesday part 2 of 2, Wednesday part 1 of 3, Thursday part 2 of 3, Friday part 3 of 3.
+- Never skip a part. If a day was missed, post the next unposted part, and shorten the following story so the next one still starts on Monday or Wednesday.
+- At most 20 `afternoon` posts a calendar month; stop when reached. Before starting a story, count how many posts are left this month and make it that many parts if fewer.
+- Last line and end card: "Part two, tomorrow" and so on; after a Tuesday finale "New story, tomorrow"; after a Friday finale "New story, Monday".
+- Plan the whole story before making part 1, and save it as `studio/episodes/SLUG-plan.md`.
+`evening_next` says which (evening; the afternoon slot uses `afternoon_next` the same way) story and part to make. `"story": "NEW"` means invent a new story and plan all 3 parts first.
 Save the plan as `studio/episodes/SLUG-plan.md` so tomorrow's run can carry on from it. For parts 2 and 3, read that plan
 and the earlier parts' `story.json` and `scenes.js`, and keep names, clothes, places and facts the same.
 
