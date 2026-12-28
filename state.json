@@ -1,0 +1,10 @@
+{
+  "publish_time": "18:00 America/Chicago",
+  "posted": [
+    {"date": "2026-12-28", "episode": "lake-1", "story": "The House Across the Lake", "part": 1, "video_id": "IqdQHm79-MM"}
+  ],
+  "next": {"story": "NEW", "part": 1},
+  "past_stories": [
+    {"title": "The House Across the Lake", "idea": "A cabin guest waves back at a figure across the lake. It is his own cabin's reflection. Twist: the thing that drove home is the reflection.", "used": "cabin, lake, mirror, old phone, nailed door, waving"}
+  ]
+}

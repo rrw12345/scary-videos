@@ -1,0 +1,38 @@
+"""python3 sound.py episodes/NAME -> mix.wav. Cues in story.json: [line, seconds_after_line_start, type, gain]
+types: hit click swell creak thud crack ring slam bang; swell gain ~.1, others ~.3-.5"""
+import sys,json,numpy as np,soundfile as sf
+from scipy.signal import butter,sosfilt,resample_poly,fftconvolve
+D=sys.argv[1];ep=json.load(open(D+"/story.json"));tl=json.load(open(D+"/tl.json"))
+SR=48000;v,_=sf.read(D+"/voice.wav");v=resample_poly(v,2,1);N=len(v);t=np.arange(N)/SR;r=np.random.default_rng(2);L=np.zeros((N,2))
+bp=lambda x,a,b:sosfilt(butter(2,[a,b],'band',fs=SR,output='sos'),x);E=tl[-1]["start"]
+env=np.interp(t,[0,.4,E*.4,E*.8,E-.5,E-.1,N/SR],[.5,.6,.8,1,1.2,.12,.1])
+for c in(0,1):
+    d=sum(a*np.sin(2*np.pi*f*(1+.0015*c)*t+c+k) for k,(f,a) in enumerate([(55,.5),(82.6,.3),(110.4,.28),(116.7,.16),(164.6,.09),(233.5,.05)]))*(.8+.2*np.sin(2*np.pi*.07*t+c))
+    w=bp(r.standard_normal(N),180,900)*(.55+.45*np.sin(2*np.pi*.11*t+1.5*c)*np.sin(2*np.pi*.043*t));L[:,c]=(.085*d+.075*w)*env
+def add(x,at,g,pan=.5):
+    i=max(0,int(at*SR));n=min(len(x),N-i)
+    if n>0:L[i:i+n,0]+=x[:n]*g*(1.4*(1-pan))**.5;L[i:i+n,1]+=x[:n]*g*(1.4*pan)**.5
+T=lambda d:np.arange(int(d*SR))/SR;nz=lambda x:r.standard_normal(len(x))
+def hit(d=2.6):x=T(d);return np.sin(2*np.pi*(48*x+7.3*(1-np.exp(-x*9))))*np.exp(-x*2)+.35*bp(nz(x),90,420)*np.exp(-x*5)+.14*np.sin(2*np.pi*138*x)*np.exp(-x*2.4)
+def click():x=T(.09);return bp(nz(x),1500,6000)*(np.exp(-x*300)+.6*np.exp(-abs(x-.035)*500))
+def swell(d=2.2):
+    x=T(d);u=x/d;return(bp(nz(x),400,2600)*.6+.3*np.sin(2*np.pi*(220*x+60*x*x/d))+.3*np.sin(2*np.pi*(233*x+66*x*x/d)))*u**3*np.minimum(1,(d-x)/.03)
+def creak(d=1.25):
+    e=np.zeros(int(d*SR));p=0
+    while p<d:u=p/d;e[int(p*SR)]=r.uniform(.6,1)*np.sin(np.pi*u)**.6;p+=1/((38+70*np.sin(np.pi*u*.8)**2)*r.uniform(.9,1.1))
+    x=T(.12);b=sum(a*np.sin(2*np.pi*f*x)*np.exp(-x*q) for f,a,q in((310,1,45),(545,.8,60),(890,.6,75),(1460,.4,100),(2300,.2,140)));y=fftconvolve(e,b)[:len(e)];return y/abs(y).max()
+def thud():x=T(.5);return np.sin(2*np.pi*(70*x+3*(1-np.exp(-x*30))))*np.exp(-x*11)+.5*bp(nz(x),120,700)*np.exp(-x*28)
+def crack():x=T(.5);y=bp(nz(x),500,5000)*(np.exp(-x*40)+.6*np.exp(-abs(x-.07)*90)*(x>.05));return .8*y/abs(y).max()+.5*thud()
+def ring():x=T(1.6);return(np.sin(2*np.pi*440*x)+np.sin(2*np.pi*480*x))*.25*(np.sin(2*np.pi*20*x)>0)*np.minimum(1,(1.6-x)/.05)
+def slam():x=T(.9);return thud_pad(.9)+.9*bp(nz(x),80,1800)*np.exp(-x*16)
+def thud_pad(d):y=np.zeros(int(d*SR));q=thud();y[:len(q)]=q;return y
+def bang():x=T(.7);return thud_pad(.7)+.35*sum(np.sin(2*np.pi*f*x)*np.exp(-x*12) for f in(610,1130,1790))
+F=dict(hit=hit,click=click,swell=swell,creak=creak,thud=thud,crack=crack,ring=ring,slam=slam,bang=bang)
+for ln,off,k,g in ep.get("cues",[]):add(F[k](),tl[ln]["start"]+off,g,.5)
+add(hit(),.02,.42);add(hit(3),E-.12,.5)
+for x in tl:   # the part of a line after "phone_from" sounds like it comes down a phone
+    if x.get("phone") is not None:
+        s=x["text"].index(x["phone"])/len(x["text"]);a=int((x["start"]+s*(x["end"]-x["start"]))*SR);b=int((x["end"]+.05)*SR);v[a:b]=np.tanh(bp(v[a:b],380,3000)*3.2)*.42
+ir=np.exp(-T(1.1)*6)*r.standard_normal(int(1.1*SR));ir/=np.sqrt((ir**2).sum());wet=fftconvolve(bp(v,250,4500),ir)[:N]*.10
+duck=1-.35*np.convolve(abs(v)>.02,np.ones(4800)/4800,'same');m=L*duck[:,None]+(v*.95+wet)[:,None];m[-SR//2:]*=np.linspace(1,0,SR//2)[:,None]
+sf.write(D+"/mix.wav",np.clip(m/max(1,abs(m).max()/.98),-1,1),SR)
