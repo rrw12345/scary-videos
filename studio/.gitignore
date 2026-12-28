@@ -2,7 +2,8 @@ node_modules/
 models/
 *.wav
 *.mp4
-b*.js
+b[0-9s].js
+brand/b.js
 still.png
 l.txt
 *.log
