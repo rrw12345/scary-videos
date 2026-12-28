@@ -1,6 +1,20 @@
-# Daily scary story: how to make one episode
+# Daily story video: how to make one episode
 
-One vertical video a day. Every story has 3 parts, one part a day, then a brand new story.
+One vertical video a day. Any kind of story that keeps people watching, not only scary ones.
+
+**Pick a different kind of story each time** (see `kind` in `past_stories`; never the same kind twice in a row, and scary about one in three):
+- scary or creepy
+- mystery with a clue viewers can spot
+- twist ending or mind-bending "what if"
+- survival or a race against time
+- funny, everything goes wrong
+- sci-fi or strange new world
+- emotional, with a surprise
+- strange but true: real history, nature or science. Check every fact in two reliable sources, put the source links in the description,
+  no living people, no tragedies used as entertainment, and call it true only if it is.
+
+**Length:** a story can be a single video or 3 parts. Use 3 parts only when each part has its own payoff and a cliffhanger that earns it.
+Singles end on the twist. For a single, set `part` to a short label such as "A 1 MINUTE MYSTERY", and drop "Part N of 3" from the title.
 Style: original blocky 3D characters, fast narrator, captions, spooky sound.
 
 ## 1. Work out what is due
@@ -22,13 +36,13 @@ and check everything before uploading, because there is no second try. A changed
 Copy the shape of `episodes/lake-3/story.json`.
 - 60 to 110 seconds of narration (about 190 to 330 words). Must be over 60 seconds.
 - First line is the hook: something wrong in the first 3 seconds. No "hi guys", no recap longer than one line.
-- Short spoken sentences. First person. Every part has its own scare. Parts 1 and 2 end on a real cliffhanger; part 3 ends on a twist.
+- Short spoken sentences. First person. Every part has its own payoff. Parts 1 and 2 end on a real cliffhanger; part 3 ends on a twist.
 - The last line is the end card: "Part two, tomorrow." / "Part three, tomorrow." / "New story, tomorrow."
 - `phone_from`: words from that point sound like a phone voice. `cues`: sound effects, listed at the top of `sound.py`.
 - New idea every story. Check `past_stories`: do not reuse the setting, the threat or the twist.
 
-Rules for content: original fiction only. No real people, brands, crimes or places. No copyrighted characters, and nothing
-made to look like Roblox's or any other game's characters or logo. Scary by suspense, not gore. No sexual content, no suicide or
+Rules for content: original fiction, or checked facts for strange-but-true. No real people, brands, crimes or places. No copyrighted characters, and nothing
+made to look like Roblox's or any other game's characters or logo. Suspense, not gore. No sexual content, no suicide or
 self-harm, no graphic harm to children, no instructions for anything dangerous, no hate.
 
 ## 4. Record: `python3 voice.py episodes/SLUG-N`
@@ -38,7 +52,7 @@ Then `python3 sound.py episodes/SLUG-N`.
 ## 5. Draw `studio/episodes/SLUG-N/scenes.js`
 Learn from `episodes/lake-2/scenes.js` and `lake-3/scenes.js`. `kit.js` has the renderer, characters and ready-made sets.
 - One scene per line, sometimes two: a new camera angle every 2 to 5 seconds. Always keep the camera or a character moving.
-- **Build at least 3 new sets or props for each new story** out of `box(...)`, and give the narrator a new look
+- **Build at least 3 new sets or props for each new story** out of `box(...)`, and give the characters a new look and light it to suit the mood (bright and colorful for funny, for example)
   (`person({leg,top,skin,hair,face:1,pocket})`). Do not just reuse the lake house: repeated-looking videos do badly and can lose monetization.
 - Put new sets in their own group far away (x = 4000, 4400 ...) with their own lights, and hide them when not in use.
 - `stage(name)` resets everything and shows one built-in set. Custom groups must be hidden and shown by you.
@@ -57,11 +71,12 @@ Takes 12 to 18 minutes. Run it in the background and wait in steps of under 10 m
 `bash publish_file.sh episodes/SLUG-N` prints LINK. Upload that link to YouTube as **private with `publish_at` set to 18:00 America/Chicago today**
 (if that is less than 10 minutes away or already past, use 15 minutes from now). Made for kids: false. Category 24.
 - Title: under 80 characters, a hook, then `| Part N of 3`.
+- Change the tags, hashtags and wording below to fit the kind of story. For true stories say "True story" instead of "Fiction".
 - Description: 1 to 2 line teaser, then the story name and part, then "An original scary story. Fiction. Story, narration and animation made with AI.",
   then `#scarystories #horrorstory #shorts`.
 
 ## 9. Save
-Update `state.json` (add to `posted` with the video id, set `next`, and after part 3 set `next` to NEW and add the story to `past_stories`).
+Update `state.json` (add to `posted` with the video id, set `next`, and after part 3 set `next` to NEW and add the story to `past_stories` with its `kind`; a single does this straight away).
 Commit `state.json`, the plan, `story.json` and `scenes.js`, plus any kit improvements, to `main` and push. Videos, sound and models are ignored by git.
 
 ## If something breaks
