@@ -47,6 +47,12 @@ and check everything before uploading, because there is no second try. A changed
 ## 2. Set up
 `cd studio && bash setup.sh`. It must print READY.
 
+**Before writing a new story,** read `studio/insights.md` (what has been working) and `studio/ideas.md` (viewer ideas).
+The channel is TwistBox Stories. `render.py` adds the logo to the end card by itself.
+
+**Openings decide everything.** The first sentence must raise a question within 2 seconds, and the first picture must already show the strange thing,
+moving. Change the shot within the first 3 seconds. No slow build, no greeting.
+
 ## 3. Write `studio/episodes/SLUG-N/story.json`
 Copy the shape of `episodes/lake-3/story.json`.
 - 60 to 110 seconds of narration (about 190 to 330 words). Must be over 60 seconds.

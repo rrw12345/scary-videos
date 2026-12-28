@@ -37,10 +37,16 @@ def fit(ls,s,mx=940):
     return FT(s,F2)
 TIT=txt(ep["title"],fit(ep["title"],104),(238,232,215),215,6,1.0);PT=txt([ep["part"]],FT(44,F1),(240,178,90),355,5)
 END=txt(ep["end"],fit(ep["end"],190),(238,232,215),760,0,1.0);END2=txt([ep["end_small"]],FT(54,F1),(240,178,90),1010,0)
+def brand():   # channel logo + name on the end card
+    im=Image.new("RGBA",(W,H));L=Image.open("brand/TwistBox logo.png").convert("RGBA").resize((230,230),Image.LANCZOS)
+    m=Image.new("L",(920,920));ImageDraw.Draw(m).ellipse([0,0,919,919],fill=255);im.paste(L,(W//2-20-115,1190),m.resize((230,230),Image.LANCZOS))
+    ImageDraw.Draw(im).text((W/2-20,1482),"TWISTBOX STORIES",font=FT(58,F2),fill=(238,232,215),anchor="mm")
+    a=np.array(im);r=np.where(a[:,:,3].any(1))[0];y0,y1=r[0],r[-1]+1;a=a[y0:y1].astype('f4');return y0,y1,a[:,:,2::-1].copy(),a[:,:,3:]/255
+BRAND=brand()
 ease=lambda x:(lambda u:u*u*(3-2*u))(min(1,max(0,x)));DUR=tl[-1]["stop"];N=round(DUR*FPS);E0=tl[-1]["start"]-.08
 def over(f,t):
     if t<3.75:a=1-ease((t-3.35)/.35);put(f,TIT,a);put(f,PT,a)
-    if t>=E0:put(f,END,ease((t-E0)/.3));put(f,END2,ease((t-E0-.6)/.4))
+    if t>=E0:put(f,END,ease((t-E0)/.3));put(f,END2,ease((t-E0-.6)/.4));put(f,BRAND,ease((t-E0-.3)/.4))
     for a,b,Q in CAP:
         if a<=t<b:put(f,Q);break
     return f
