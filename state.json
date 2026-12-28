@@ -1,18 +1,14 @@
 {
-  "publish_time": "18:00 America/Chicago",
   "posted": [
     {
       "date": "2026-12-28",
       "episode": "lake-1",
       "story": "The House Across the Lake",
       "part": 1,
-      "video_id": "IqdQHm79-MM"
+      "video_id": "IqdQHm79-MM",
+      "slot": "evening"
     }
   ],
-  "next": {
-    "story": "NEW",
-    "part": 1
-  },
   "past_stories": [
     {
       "title": "The House Across the Lake",
@@ -40,5 +36,13 @@
       "title": "He Told Me Not To Wave Back. I Already Had. | Part 3 of 3",
       "description": "The owner found me on the road at sunrise and asked me one strange question.\n\nThe House Across the Lake, Part 3 of 3.\n\nAn original scary story. Fiction. Story, narration and animation made with AI.\n\n#scarystories #horrorstory #shorts"
     }
-  ]
+  ],
+  "publish_times": {
+    "evening": "18:00 America/Chicago, every day, Windsor",
+    "noon": "12:00 America/Chicago, Monday to Friday, Metricool, at most 20 a month"
+  },
+  "evening_next": {
+    "story": "NEW",
+    "part": 1
+  }
 }

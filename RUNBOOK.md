@@ -1,6 +1,16 @@
 # Daily story video: how to make one episode
 
-One vertical video a day. Any kind of story that keeps people watching, not only scary ones.
+There are two slots, each run by its own scheduled task. The task's message says which slot it is.
+
+| | evening | noon |
+|---|---|---|
+| Goes public | 18:00 America/Chicago, every day | 12:00 America/Chicago, Monday to Friday |
+| Uploads through | Windsor (1 upload a day) | Metricool (20 posts a month at most) |
+| Stories | singles or 3-parters, uses `ready` and `evening_next` | **singles only**, ignores `ready` and `evening_next` |
+| Video link | `bash publish_file.sh episodes/NAME` | `bash publish_file.sh episodes/NAME noon` |
+
+Every entry in `posted` has a `slot`. Both slots share `past_stories`, so the two never tell the same kind of story twice in a row.
+Always `git pull` before changing `state.json`, and again before pushing. Any kind of story that keeps people watching, not only scary ones.
 
 **Pick a different kind of story each time** (see `kind` in `past_stories`; never the same kind twice in a row, and scary about one in three):
 - scary or creepy
@@ -18,15 +28,16 @@ Singles end on the twist. For a single, set `part` to a short label such as "A 1
 Style: original blocky 3D characters, fast narrator, captions, spooky sound.
 
 ## 1. Work out what is due
-Read `state.json`. If `posted` already has today's date (America/Chicago), stop: today is done.
-`next` says which story and part to make. `"story": "NEW"` means invent a new story and plan all 3 parts first.
+Read `state.json`. If `posted` already has today's date (America/Chicago) **for your slot**, stop: today is done.
+Noon slot: also stop if `posted` already has 20 `noon` entries this calendar month.
+`evening_next` says which (evening only; noon always starts a new single story) story and part to make. `"story": "NEW"` means invent a new story and plan all 3 parts first.
 Save the plan as `studio/episodes/SLUG-plan.md` so tomorrow's run can carry on from it. For parts 2 and 3, read that plan
 and the earlier parts' `story.json` and `scenes.js`, and keep names, clothes, places and facts the same.
 
-**Finished videos first.** If `ready` in `state.json` is not empty, do not make anything today. Take its first entry, check the link
+**Finished videos first (evening only).** If `ready` in `state.json` is not empty, do not make anything today. Take its first entry, check the link
 answers with `curl -sI`, upload it with its own title and description (step 8), move it from `ready` to `posted`, and save (step 9).
 
-**One upload a day.** The Windsor free plan allows a single YouTube upload per day (it resets at midnight Pacific). Never do a test upload,
+**One upload a day (evening).** The Windsor free plan allows a single YouTube upload per day (it resets at midnight Pacific). Never do a test upload,
 and check everything before uploading, because there is no second try. A changed title, description or time does not use an upload.
 
 ## 2. Set up
@@ -70,13 +81,17 @@ Takes 12 to 18 minutes. Run it in the background and wait in steps of under 10 m
 ## 8. Publish
 `bash publish_file.sh episodes/SLUG-N` prints LINK. Upload that link to YouTube as **private with `publish_at` set to 18:00 America/Chicago today**
 (if that is less than 10 minutes away or already past, use 15 minutes from now). Made for kids: false. Category 24.
+- **Noon slot instead:** use Metricool `createScheduledPost`, brand 9372192, for 12:00 America/Chicago today, provider `youtube`, `autoPublish` true,
+  the video link in `media`, the description in `text`, and `youtubeData`: title, type `short`, privacy `public`, category `ENTERTAINMENT`,
+  `madeForKids` false, `isAiGeneratedContent` true, tags. If 12:00 is under 15 minutes away or past, use 20 minutes from now, but never after 17:00.
+  Then call `getScheduledPosts` for today to confirm it is there once, with the video attached. Never create it twice.
 - Title: under 80 characters, a hook, then `| Part N of 3`.
 - Change the tags, hashtags and wording below to fit the kind of story. For true stories say "True story" instead of "Fiction".
 - Description: 1 to 2 line teaser, then the story name and part, then "An original scary story. Fiction. Story, narration and animation made with AI.",
   then `#scarystories #horrorstory #shorts`.
 
 ## 9. Save
-Update `state.json` (add to `posted` with the video id, set `next`, and after part 3 set `next` to NEW and add the story to `past_stories` with its `kind`; a single does this straight away).
+Update `state.json` (add to `posted` with the video id, set `evening_next`, and after part 3 set `evening_next` to NEW and add the story to `past_stories` with its `kind`; a single does this straight away).
 Commit `state.json`, the plan, `story.json` and `scenes.js`, plus any kit improvements, to `main` and push. Videos, sound and models are ignored by git.
 
 ## If something breaks
