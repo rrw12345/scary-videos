@@ -9,6 +9,12 @@ Read `state.json`. If `posted` already has today's date (America/Chicago), stop:
 Save the plan as `studio/episodes/SLUG-plan.md` so tomorrow's run can carry on from it. For parts 2 and 3, read that plan
 and the earlier parts' `story.json` and `scenes.js`, and keep names, clothes, places and facts the same.
 
+**Finished videos first.** If `ready` in `state.json` is not empty, do not make anything today. Take its first entry, check the link
+answers with `curl -sI`, upload it with its own title and description (step 8), move it from `ready` to `posted`, and save (step 9).
+
+**One upload a day.** The Windsor free plan allows a single YouTube upload per day (it resets at midnight Pacific). Never do a test upload,
+and check everything before uploading, because there is no second try. A changed title, description or time does not use an upload.
+
 ## 2. Set up
 `cd studio && bash setup.sh`. It must print READY.
 

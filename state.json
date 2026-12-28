@@ -1,10 +1,43 @@
 {
   "publish_time": "18:00 America/Chicago",
   "posted": [
-    {"date": "2026-12-28", "episode": "lake-1", "story": "The House Across the Lake", "part": 1, "video_id": "IqdQHm79-MM"}
+    {
+      "date": "2026-12-28",
+      "episode": "lake-1",
+      "story": "The House Across the Lake",
+      "part": 1,
+      "video_id": "IqdQHm79-MM"
+    }
   ],
-  "next": {"story": "NEW", "part": 1},
+  "next": {
+    "story": "NEW",
+    "part": 1
+  },
   "past_stories": [
-    {"title": "The House Across the Lake", "idea": "A cabin guest waves back at a figure across the lake. It is his own cabin's reflection. Twist: the thing that drove home is the reflection.", "used": "cabin, lake, mirror, old phone, nailed door, waving"}
+    {
+      "title": "The House Across the Lake",
+      "idea": "A cabin guest waves back at a figure across the lake. It is his own cabin's reflection. Twist: the thing that drove home is the reflection.",
+      "used": "cabin, lake, mirror, old phone, nailed door, waving"
+    }
+  ],
+  "ready": [
+    {
+      "for_date": "2026-12-29",
+      "episode": "lake-2",
+      "story": "The House Across the Lake",
+      "part": 2,
+      "link": "https://raw.githubusercontent.com/rrw12345/scary-videos/videos/videos/lake-2.mp4",
+      "title": "I Heard Footsteps In A Room That Was Nailed Shut | Part 2 of 3",
+      "description": "The room upstairs had been nailed shut for eleven years. So who was walking around in it?\n\nThe House Across the Lake, Part 2 of 3.\n\nAn original scary story. Fiction. Story, narration and animation made with AI.\n\n#scarystories #horrorstory #shorts"
+    },
+    {
+      "for_date": "2026-12-30",
+      "episode": "lake-3",
+      "story": "The House Across the Lake",
+      "part": 3,
+      "link": "https://raw.githubusercontent.com/rrw12345/scary-videos/videos/videos/lake-3.mp4",
+      "title": "He Told Me Not To Wave Back. I Already Had. | Part 3 of 3",
+      "description": "The owner found me on the road at sunrise and asked me one strange question.\n\nThe House Across the Lake, Part 3 of 3.\n\nAn original scary story. Fiction. Story, narration and animation made with AI.\n\n#scarystories #horrorstory #shorts"
+    }
   ]
 }
