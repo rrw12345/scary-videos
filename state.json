@@ -39,7 +39,7 @@
   ],
   "publish_times": {
     "evening": "18:00 America/Chicago, every day, Windsor",
-    "noon": "12:00 America/Chicago, Monday to Friday, Metricool, at most 20 a month"
+    "afternoon": "16:00 America/Chicago, Monday to Friday, Metricool, at most 20 a month"
   },
   "evening_next": {
     "story": "NEW",

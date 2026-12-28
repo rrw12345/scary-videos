@@ -1,8 +1,8 @@
 #!/bin/bash
-# bash publish_file.sh episodes/NAME [noon]  -> puts final.mp4 on the "videos" (evening) or "noon" branch and prints its public link.
+# bash publish_file.sh episodes/NAME [afternoon]  -> puts final.mp4 on the "videos" (evening) or "afternoon" branch and prints its public link.
 # The branch keeps only the newest video, so the repository stays small.
 set -e
-BR=${2:-videos}; case $BR in videos|noon) ;; *) echo 'branch must be videos or noon'; exit 1;; esac
+BR=${2:-videos}; case $BR in videos|afternoon) ;; *) echo 'branch must be videos or afternoon'; exit 1;; esac
 D=$(basename $1); SRC=$(realpath $1/final.mp4); ROOT=$(git rev-parse --show-toplevel); URL=$(git -C $ROOT remote get-url origin)
 T=$(mktemp -d); cd $T; git init -q -b $BR; git -C $T remote add origin $URL
 git config user.name "$(git -C $ROOT config user.name)"; git config user.email "$(git -C $ROOT config user.email)"

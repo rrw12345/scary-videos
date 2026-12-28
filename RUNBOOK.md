@@ -2,12 +2,12 @@
 
 There are two slots, each run by its own scheduled task. The task's message says which slot it is.
 
-| | evening | noon |
+| | evening | afternoon |
 |---|---|---|
-| Goes public | 18:00 America/Chicago, every day | 12:00 America/Chicago, Monday to Friday |
+| Goes public | 18:00 America/Chicago, every day | 16:00 America/Chicago, Monday to Friday |
 | Uploads through | Windsor (1 upload a day) | Metricool (20 posts a month at most) |
 | Stories | singles or 3-parters, uses `ready` and `evening_next` | **singles only**, ignores `ready` and `evening_next` |
-| Video link | `bash publish_file.sh episodes/NAME` | `bash publish_file.sh episodes/NAME noon` |
+| Video link | `bash publish_file.sh episodes/NAME` | `bash publish_file.sh episodes/NAME afternoon` |
 
 Every entry in `posted` has a `slot`. Both slots share `past_stories`, so the two never tell the same kind of story twice in a row.
 Always `git pull` before changing `state.json`, and again before pushing. Any kind of story that keeps people watching, not only scary ones.
@@ -29,8 +29,8 @@ Style: original blocky 3D characters, fast narrator, captions, spooky sound.
 
 ## 1. Work out what is due
 Read `state.json`. If `posted` already has today's date (America/Chicago) **for your slot**, stop: today is done.
-Noon slot: also stop if `posted` already has 20 `noon` entries this calendar month.
-`evening_next` says which (evening only; noon always starts a new single story) story and part to make. `"story": "NEW"` means invent a new story and plan all 3 parts first.
+Afternoon slot: also stop if `posted` already has 20 `afternoon` entries this calendar month.
+`evening_next` says which (evening only; afternoon always starts a new single story) story and part to make. `"story": "NEW"` means invent a new story and plan all 3 parts first.
 Save the plan as `studio/episodes/SLUG-plan.md` so tomorrow's run can carry on from it. For parts 2 and 3, read that plan
 and the earlier parts' `story.json` and `scenes.js`, and keep names, clothes, places and facts the same.
 
@@ -81,9 +81,9 @@ Takes 12 to 18 minutes. Run it in the background and wait in steps of under 10 m
 ## 8. Publish
 `bash publish_file.sh episodes/SLUG-N` prints LINK. Upload that link to YouTube as **private with `publish_at` set to 18:00 America/Chicago today**
 (if that is less than 10 minutes away or already past, use 15 minutes from now). Made for kids: false. Category 24.
-- **Noon slot instead:** use Metricool `createScheduledPost`, brand 9372192, for 12:00 America/Chicago today, provider `youtube`, `autoPublish` true,
+- **Afternoon slot instead:** use Metricool `createScheduledPost`, brand 9372192, for 16:00 America/Chicago today, provider `youtube`, `autoPublish` true,
   the video link in `media`, the description in `text`, and `youtubeData`: title, type `short`, privacy `public`, category `ENTERTAINMENT`,
-  `madeForKids` false, `isAiGeneratedContent` true, tags. If 12:00 is under 15 minutes away or past, use 20 minutes from now, but never after 17:00.
+  `madeForKids` false, `isAiGeneratedContent` true, tags. If 16:00 is under 15 minutes away or past, use 20 minutes from now, but never after 17:00.
   Then call `getScheduledPosts` for today to confirm it is there once, with the video attached. Never create it twice.
 - Title: under 80 characters, a hook, then `| Part N of 3`.
 - Change the tags, hashtags and wording below to fit the kind of story. For true stories say "True story" instead of "Fiction".
