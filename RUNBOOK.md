@@ -1,12 +1,15 @@
 # Daily story video: how to make one episode
 
+**NEVER post these videos to Instagram, or anywhere except YouTube.** The user said so on 2026-12-29. The Metricool brand also holds the
+user's Instagram for an unrelated project: only ever use the provider `youtube`, and never read out, change, move or delete the Instagram posts.
+
 There are two slots, each run by its own scheduled task. The task's message says which slot it is.
 
 | | evening | afternoon |
 |---|---|---|
-| Goes public | 18:00 America/Chicago, every day | 16:00 America/Chicago, Monday to Friday |
-| Uploads through | Windsor (1 upload a day) | Metricool (20 posts a month at most) |
-| Stories | singles or 3-parters, uses `ready` and `evening_next` | **Mon-Tue: one 2-part story. Wed-Fri: a new 3-part story.** Uses `afternoon_next`, ignores `ready` and `evening_next` |
+| Goes public | 18:00 America/Chicago, every day: **the one daily video** | 16:00 America/Chicago, **bonus only, most days nothing** |
+| Uploads through | Windsor (1 upload a day) | Metricool, **at most 4 posts a calendar month** |
+| Stories | singles or 3-parters, uses `ready` and `evening_next` | the promised last part of a story in `afternoon_next`, or a single follow-up when a video takes off |
 | Video link | `bash publish_file.sh episodes/NAME` | `bash publish_file.sh episodes/NAME afternoon` |
 
 Every entry in `posted` has a `slot`. Both slots share `past_stories`, so the two never tell the same kind of story twice in a row.
@@ -29,12 +32,15 @@ Style: original blocky 3D characters, fast narrator, captions, spooky sound.
 
 ## 1. Work out what is due
 Read `state.json`. If `posted` already has today's date (America/Chicago) **for your slot**, stop: today is done.
-Afternoon slot, the user's weekly pattern: Monday part 1 of 2, Tuesday part 2 of 2, Wednesday part 1 of 3, Thursday part 2 of 3, Friday part 3 of 3.
-- Never skip a part. If a day was missed, post the next unposted part, and shorten the following story so the next one still starts on Monday or Wednesday.
-- At most 20 `afternoon` posts a calendar month; stop when reached. Before starting a story, count how many posts are left this month and make it that many parts if fewer.
-- Last line and end card: "Part two, tomorrow" and so on; after a Tuesday finale "New story, tomorrow"; after a Friday finale "New story, Monday".
-- Plan the whole story before making part 1, and save it as `studio/episodes/SLUG-plan.md`.
-`evening_next` says which (evening; the afternoon slot uses `afternoon_next` the same way) story and part to make. `"story": "NEW"` means invent a new story and plan all 3 parts first.
+**Afternoon slot is for bonuses only (user's rule since 2026-12-29).** The user shares Metricool's 20 free posts a month with another project,
+so this slot must stay small. Make an afternoon video only if one of these is true:
+1. `afternoon_next` holds an unfinished story whose next part was promised to viewers. Finish it, then set `afternoon_next` to null.
+2. A real opportunity: a public video from the last 7 days has at least 1,000 views AND at least 3 times the median of the channel's other videos.
+   Then make ONE single-video follow-up in the same spirit, once per hit (note the hit's video_id as `follow_up_to` in `posted`).
+Otherwise make nothing. Never more than 4 `afternoon` posts in a calendar month. Never start a multi-part story in this slot.
+As soon as you decide to make one, set `afternoon_planned` in `state.json` to today's date and push, before any other work.
+
+`evening_next` says which story and part to make. `"story": "NEW"` means invent a new story and plan all 3 parts first.
 Save the plan as `studio/episodes/SLUG-plan.md` so tomorrow's run can carry on from it. For parts 2 and 3, read that plan
 and the earlier parts' `story.json` and `scenes.js`, and keep names, clothes, places and facts the same.
 
