@@ -18,6 +18,16 @@
       "metricool_uuid": "4987110745658772703",
       "title": "This Vending Machine Knows What You'll Need Next | Part 1 of 2",
       "video_id": "LjrDKzaMN-U"
+    },
+    {
+      "date": "2026-12-29",
+      "slot": "afternoon",
+      "episode": "vending-2",
+      "story": "The Machine in the Basement",
+      "part": 2,
+      "of": 2,
+      "metricool_uuid": "4436931978228680024",
+      "title": "I Found Out Who Fills The Vending Machine | Part 2 of 2 #mystery #storytime #shorts"
     }
   ],
   "past_stories": [
@@ -31,7 +41,7 @@
       "title": "The Machine in the Basement",
       "kind": "twist / mystery",
       "idea": "A vending machine gives a man what he is about to need, then a warning note in his own handwriting. Twist: he is the one who fills it.",
-      "used": "vending machine, basement, laundry room, umbrella, elevator, note to self"
+      "used": "vending machine, basement, laundry room, umbrella, elevator, note to self, whistle, flashlight, rope, broken stairs, door in the back of the machine, clipboard list, seeing himself through the glass"
     }
   ],
   "ready": [
@@ -62,12 +72,6 @@
     "story": "NEW",
     "part": 1
   },
-  "afternoon_next": {
-    "story": "The Machine in the Basement",
-    "slug": "vending",
-    "part": 2,
-    "of": 2,
-    "plan": "studio/episodes/vending-plan.md"
-  },
+  "afternoon_next": null,
   "afternoon_planned": "2026-12-29"
 }

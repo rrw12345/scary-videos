@@ -1,5 +1,5 @@
 """python3 sound.py episodes/NAME -> mix.wav. Cues in story.json: [line, seconds_after_line_start, type, gain]
-types: hit click swell creak thud crack ring slam bang rain ding splash;
+types: hit click swell creak thud crack ring slam bang rain ding splash whistle crash scribble;
 Optional "mood":"curious" adds a light plucked tune (until line "music_until") and softens the drone. swell gain ~.1, others ~.3-.5"""
 import sys,json,numpy as np,soundfile as sf
 from scipy.signal import butter,sosfilt,resample_poly,fftconvolve
@@ -33,7 +33,10 @@ def bang():x=T(.7);return thud_pad(.7)+.35*sum(np.sin(2*np.pi*f*x)*np.exp(-x*12)
 def rain(d=5.5):x=T(d);return bp(nz(x),900,7000)*.5*np.minimum(1,x/.15)*np.minimum(1,(d-x)/1.2)
 def ding():x=T(1.8);return sum(a*np.sin(2*np.pi*f*x)*np.exp(-x*q) for f,a,q in((1046,.6,2.6),(2093,.25,4),(3140,.1,7)))
 def splash():x=T(.6);return bp(nz(x),400,5000)*np.exp(-x*9)
-F=dict(rain=rain,ding=ding,splash=splash,hit=hit,click=click,swell=swell,creak=creak,thud=thud,crack=crack,ring=ring,slam=slam,bang=bang)
+def whistle():x=T(.95);f=2350+110*np.sign(np.sin(2*np.pi*27*x));return(np.sin(2*np.pi*np.cumsum(f)/SR)*(.75+.25*np.sin(2*np.pi*27*x))+.2*bp(nz(x),1800,5000))*np.minimum(1,x/.03)*np.minimum(1,(.95-x)/.12)*.6
+def crash():x=T(2);y=np.zeros(len(x));b=bang();y[:len(b)]=b;return y+.8*bp(nz(x),60,1500)*np.exp(-x*3.5)+.7*np.sin(2*np.pi*42*x)*np.exp(-x*3)
+def scribble():x=T(2.4);return bp(nz(x),1800,6000)*np.abs(np.sin(2*np.pi*4.6*x))**2*np.minimum(1,(2.4-x)/.1)
+F=dict(whistle=whistle,crash=crash,scribble=scribble,rain=rain,ding=ding,splash=splash,hit=hit,click=click,swell=swell,creak=creak,thud=thud,crack=crack,ring=ring,slam=slam,bang=bang)
 if MOOD=="curious":   # soft plucks, A minor pentatonic with a slow bass note
     stop=tl[ep.get("music_until",len(tl)-1)]["start"];b=.27;seq=[57,64,69,72,67,64,60,64,55,62,67,71,67,62,59,62]
     for i in range(int(stop/b)):

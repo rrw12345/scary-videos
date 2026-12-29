@@ -3,7 +3,7 @@ Kind: twist / mystery, light and curious, tense at the end. Narrator: the man in
 **Part 1 (done, episode vending-1).** A vending machine gives him things he is about to need: umbrella, left shoe, batteries, birthday card.
 Then it drops a flashlight, rope, whistle and first aid kit, with a note in his own handwriting: "You have four minutes. Do not take the elevator."
 The elevator opens behind him. Red light inside.
-**Part 2 (episode vending-2).** Hook: his neighbor, old Mrs. Alvarez, is inside the elevator, smiling, holding the door for him. He blows the whistle / shouts,
+**Part 2 (done, episode vending-2).** Hook: his neighbor, old Mrs. Alvarez, is inside the elevator, smiling, holding the door for him. He blows the whistle / shouts,
 she steps out to see what is wrong, and one second later the empty elevator drops. The lights go out (flashlight). The jolt blocks the stairs door, someone
 calls from the stuck stairwell or lift shaft: use the rope, then the first aid kit (bandage on a scraped arm). Every item gets used once. Nobody is badly hurt, no gore.
 Twist: next day he goes to thank whoever fills the machine. He opens the back: a chair, a clipboard, a calendar, and a pen he lost last week. On the clipboard,
