@@ -36,6 +36,14 @@
       "part": 2,
       "video_id": "c1HEQknU_xE",
       "slot": "evening"
+    },
+    {
+      "date": "2026-12-30",
+      "episode": "lake-3",
+      "story": "The House Across the Lake",
+      "part": 3,
+      "video_id": "nQSC8daWSh8",
+      "slot": "evening"
     }
   ],
   "past_stories": [
@@ -52,17 +60,7 @@
       "used": "vending machine, basement, laundry room, umbrella, elevator, note to self, whistle, flashlight, rope, broken stairs, door in the back of the machine, clipboard list, seeing himself through the glass"
     }
   ],
-  "ready": [
-    {
-      "for_date": "2026-12-30",
-      "episode": "lake-3",
-      "story": "The House Across the Lake",
-      "part": 3,
-      "link": "https://raw.githubusercontent.com/rrw12345/scary-videos/videos/videos/lake-3.mp4",
-      "title": "He Told Me Not To Wave Back. I Already Had. | Part 3 of 3 #scary #storytime #shorts",
-      "description": "The owner found me on the road at sunrise and asked me one strange question.\n\nThe House Across the Lake, Part 3 of 3.\n\nAn original scary story. Fiction. Story, narration and animation made with AI.\n\n#scarystories #horrorstory #shorts"
-    }
-  ],
+  "ready": [],
   "publish_times": {
     "evening": "18:00 America/Chicago, every day, Windsor (the one daily video)",
     "afternoon": "16:00 America/Chicago, bonus only, Metricool, YouTube only, at most 4 a month"
