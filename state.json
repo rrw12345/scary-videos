@@ -44,6 +44,16 @@
       "part": 3,
       "video_id": "nQSC8daWSh8",
       "slot": "evening"
+    },
+    {
+      "date": "2026-12-31",
+      "episode": "ball-1",
+      "story": "The New Year's Ball",
+      "part": 1,
+      "of": 1,
+      "title": "I Dropped The New Year's Ball. Down A Hill. #funny #storytime #shorts",
+      "video_id": "aoU4BcRdEAU",
+      "slot": "evening"
     }
   ],
   "past_stories": [
@@ -58,6 +68,12 @@
       "kind": "twist / mystery",
       "idea": "A vending machine gives a man what he is about to need, then a warning note in his own handwriting. Twist: he is the one who fills it.",
       "used": "vending machine, basement, laundry room, umbrella, elevator, note to self, whistle, flashlight, rope, broken stairs, door in the back of the machine, clipboard list, seeing himself through the glass"
+    },
+    {
+      "title": "The New Year's Ball",
+      "kind": "funny, everything goes wrong",
+      "idea": "A man's one job is lowering the New Year's ball. It rolls off down the hill and lands back on its pole at midnight. Twist: the town clock was never changed since summer, so it is only eleven and he must do it again.",
+      "used": "New Year's Eve, clock tower, giant glitter ball, sled, bakery, marching band, tuba, snowman, ski jump, mayor, wrong clock, phone time"
     }
   ],
   "ready": [],

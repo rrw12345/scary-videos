@@ -51,7 +51,8 @@ answers with `curl -sI`, upload it with its own title and description (step 8), 
 and check everything before uploading, because there is no second try. A changed title, description or time does not use an upload.
 
 ## 2. Set up
-`cd studio && bash setup.sh`. It must print READY.
+`cd studio && bash setup.sh`. It must print READY. (Run `voice.py` in the background: a full story takes about 3 minutes.)
+Moods for `story.json`: none = spooky drone, `curious` = light plucks, `funny` = bouncy band with comic sounds (see `episodes/ball-1`).
 
 **Before writing a new story,** read `studio/insights.md` (what has been working) and `studio/ideas.md` (viewer ideas).
 The channel is TwistBox Stories. `render.py` adds the logo to the end card by itself.

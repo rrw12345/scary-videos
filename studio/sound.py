@@ -1,4 +1,6 @@
 """python3 sound.py episodes/NAME -> mix.wav. Cues in story.json: [line, seconds_after_line_start, type, gain]
+"mood":"funny" plays a bouncy oom-pah band instead of the drone ("music_gap":[from line, to line] = silence for the joke) and adds
+sounds: whoosh rumble boing honk cheer boom bell sad
 types: hit click swell creak thud crack ring slam bang rain ding splash whistle crash scribble;
 Optional "mood":"curious" adds a light plucked tune (until line "music_until") and softens the drone. swell gain ~.1, others ~.3-.5"""
 import sys,json,numpy as np,soundfile as sf
@@ -12,6 +14,7 @@ for c in(0,1):
     w=bp(r.standard_normal(N),180,900)*(.55+.45*np.sin(2*np.pi*.11*t+1.5*c)*np.sin(2*np.pi*.043*t));L[:,c]=(.085*d+.075*w)*env
 MOOD=ep.get("mood")
 if MOOD=="curious":L*=.4
+if MOOD=="funny":L*=0
 def add(x,at,g,pan=.5):
     i=max(0,int(at*SR));n=min(len(x),N-i)
     if n>0:L[i:i+n,0]+=x[:n]*g*(1.4*(1-pan))**.5;L[i:i+n,1]+=x[:n]*g*(1.4*pan)**.5
@@ -36,14 +39,45 @@ def splash():x=T(.6);return bp(nz(x),400,5000)*np.exp(-x*9)
 def whistle():x=T(.95);f=2350+110*np.sign(np.sin(2*np.pi*27*x));return(np.sin(2*np.pi*np.cumsum(f)/SR)*(.75+.25*np.sin(2*np.pi*27*x))+.2*bp(nz(x),1800,5000))*np.minimum(1,x/.03)*np.minimum(1,(.95-x)/.12)*.6
 def crash():x=T(2);y=np.zeros(len(x));b=bang();y[:len(b)]=b;return y+.8*bp(nz(x),60,1500)*np.exp(-x*3.5)+.7*np.sin(2*np.pi*42*x)*np.exp(-x*3)
 def scribble():x=T(2.4);return bp(nz(x),1800,6000)*np.abs(np.sin(2*np.pi*4.6*x))**2*np.minimum(1,(2.4-x)/.1)
-F=dict(whistle=whistle,crash=crash,scribble=scribble,rain=rain,ding=ding,splash=splash,hit=hit,click=click,swell=swell,creak=creak,thud=thud,crack=crack,ring=ring,slam=slam,bang=bang)
+def whoosh(d=.9):x=T(d);u=x/d;return bp(nz(x),300,3500)*np.sin(np.pi*u)**2*1.2
+def rumble(d=2.6):x=T(d);u=x/d;return(bp(nz(x),40,260)*1.6+.4*np.sin(2*np.pi*46*x))*(.65+.35*np.sin(2*np.pi*7*x))*np.sin(np.pi*u)**.7
+def boing():x=T(.7);f=190+260*np.exp(-x*5)*(1+.35*np.sin(2*np.pi*13*x));return np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-x*5)
+def honk():
+    x=T(.75);f=np.where(x<.32,117,87);p=2*np.pi*np.cumsum(f)/SR;return np.tanh(1.8*sum(np.sin(p*k)/k for k in range(1,9)))*.6*np.minimum(1,x/.02)*np.minimum(1,(.75-x)/.1)*(1-.8*np.exp(-abs(x-.32)*60))
+def cheer(d=3.6):
+    x=T(d);e=np.minimum(1,x/.25)*np.minimum(1,(d-x)/1.3);y=.7*bp(nz(x),500,2600)*(.8+.2*np.sin(2*np.pi*5*x))
+    for i in range(16):
+        f0=r.uniform(280,720);a=r.uniform(0,d*.6);q=f0*(1+.25*np.sin(np.pi*np.clip((x-a)/.7,0,1))+.02*np.sin(2*np.pi*6*x));p=2*np.pi*np.cumsum(q)/SR;y+=.07*(np.sin(p)+.5*np.sin(2*p)+.3*np.sin(3*p))*np.exp(-((x-a-.4)/.35)**2)
+    for i in range(70):
+        a=int(r.uniform(.1,d-.3)*SR);c=T(.03);y[a:a+len(c)]+=.5*bp(nz(c),900,4000)*np.exp(-c*160)
+    return y*e
+def boom():x=T(1.3);y=np.sin(2*np.pi*(62*x+2.5*(1-np.exp(-x*22))))*np.exp(-x*6)+.5*bp(nz(x),80,900)*np.exp(-x*9);return y+.35*bp(nz(x),2500,8000)*(r.random(len(x))>.985)*6*np.exp(-x*3)*(x>.12)
+def bell():x=T(2.8);return sum(a*np.sin(2*np.pi*f*x)*np.exp(-x*q) for f,a,q in((262,.5,1.1),(524,.35,1.6),(629,.25,2),(786,.2,2.4),(1048,.18,3),(1420,.08,5)))
+def sad():   # slide down
+    x=T(1);f=420-230*x;return .6*np.sin(2*np.pi*np.cumsum(f*(1+.03*np.sin(2*np.pi*6*x)))/SR)*np.minimum(1,x/.05)*np.minimum(1,(1-x)/.2)
+F=dict(whoosh=whoosh,rumble=rumble,boing=boing,honk=honk,cheer=cheer,boom=boom,bell=bell,sad=sad,whistle=whistle,crash=crash,scribble=scribble,rain=rain,ding=ding,splash=splash,hit=hit,click=click,swell=swell,creak=creak,thud=thud,crack=crack,ring=ring,slam=slam,bang=bang)
 if MOOD=="curious":   # soft plucks, A minor pentatonic with a slow bass note
     stop=tl[ep.get("music_until",len(tl)-1)]["start"];b=.27;seq=[57,64,69,72,67,64,60,64,55,62,67,71,67,62,59,62]
     for i in range(int(stop/b)):
         if i%8 in(5,):continue
         f=440*2**((seq[i%16]+(12 if i%32>=16 and i%4==2 else 0)-69)/12);x=T(.7);add((np.sin(2*np.pi*f*x)+.35*np.sin(4*np.pi*f*x)*np.exp(-x*9)+.12*np.sin(8*np.pi*f*x)*np.exp(-x*18))*np.exp(-x*6)*np.minimum(1,x/.004),.1+i*b,.085,.35+.3*(i%2))
+if MOOD=="funny":   # oom-pah: low note on the beat, chord off the beat, a cheeky tune on top
+    stop=tl[ep.get("music_until",len(tl)-1)]["start"];gap=ep.get("music_gap");ga,gb=(tl[gap[0]]["start"],tl[gap[1]]["start"]) if gap else (1e9,1e9);b=.21
+    ch=[(48,60,64,67),(43,59,62,67),(48,60,64,67),(41,60,65,69),(48,60,64,67),(45,61,64,67),(43,59,62,65),(48,60,64,67)]
+    tune=[76,0,79,76,0,72,74,0, 74,0,77,74,0,71,67,0, 76,0,79,84,0,79,76,0, 81,0,77,81,79,77,76,74, 76,0,79,76,0,72,74,76, 73,0,76,79,0,76,73,0, 74,0,71,74,77,74,71,67, 72,0,0,72,76,0,72,0]
+    hz=lambda m:440*2**((m-69)/12)
+    def pl(m,d,q,k):x=T(d);f=hz(m);return sum(a*np.sin(2*np.pi*f*n*x)*np.exp(-x*q*n**.6) for n,a in enumerate(k,1))*np.minimum(1,x/.004)*np.minimum(1,(d-x)/.02)
+    for i in range(int(stop/b)):
+        at=.1+i*b;c=ch[(i//8)%8]
+        if ga-.05<=at<gb-.1:continue
+        if i%4==0:add(pl(c[0] if i%8==0 else c[0]-5,.4,7,(1,.6,.35,.2)),at,.11,.45)
+        if i%4==2:
+            for n in c[1:]:add(pl(n,.16,14,(1,.3,.15)),at,.03,.6)
+        if tune[i%64]:add(pl(tune[i%64],.5,8,(1,.1,.3,.05)),at,.042,.4)
+        if i%2:x=T(.04);add(bp(nz(x),5000,11000)*np.exp(-x*110),at,.03,.65)
 for ln,off,k,g in ep.get("cues",[]):add(F[k](),tl[ln]["start"]+off,g,.5)
-add(hit(),.02,.42);add(hit(3),E-.12,.5)
+if MOOD=="funny":add(ding(),E-.05,.35)
+else:add(hit(),.02,.42);add(hit(3),E-.12,.5)
 for x in tl:   # the part of a line after "phone_from" sounds like it comes down a phone
     if x.get("phone") is not None:
         s=x["text"].index(x["phone"])/len(x["text"]);a=int((x["start"]+s*(x["end"]-x["start"]))*SR);b=int((x["end"]+.05)*SR);v[a:b]=np.tanh(bp(v[a:b],380,3000)*3.2)*.42

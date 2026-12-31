@@ -1,0 +1,402 @@
+{
+"title": [
+"I DROPPED",
+"THE NEW YEAR'S BALL"
+],
+"part": "A 1 MINUTE DISASTER",
+"end": [
+"NEW STORY",
+"TOMORROW"
+],
+"end_small": "Did you spot the clue?",
+"mood": "funny",
+"music_until": 19,
+"lines": [
+{
+"say": "I had one job on New Year's Eve. Drop the giant ball. So I dropped it down a hill.",
+"pause": 0.3
+},
+{
+"say": "In my town, the old clock strikes midnight, and the ball slides down its pole. Easy.",
+"pause": 0.25
+},
+{
+"say": "That clock is so old, nobody had touched it since summer. Remember that.",
+"pause": 0.3
+},
+{
+"say": "With five minutes to go, I gave the rope one tiny test pull.",
+"pause": 0.35
+},
+{
+"say": "Snap. The ball hopped off the roof, and rolled away down Main Street.",
+"pause": 0.25
+},
+{
+"say": "So I grabbed a sled, and I went after it.",
+"pause": 0.25
+},
+{
+"say": "It went straight through the bakery. In the front door, out the back, covered in pink frosting.",
+"pause": 0.25
+},
+{
+"say": "It went through the marching band. Now it was wearing a tuba.",
+"pause": 0.3
+},
+{
+"say": "Then it hit the snow, and it started to grow. And grow. It picked up a snowman. He looked worried.",
+"pause": 0.3
+},
+{
+"say": "And at the bottom of the hill, there was a ski jump.",
+"pause": 0.35
+},
+{
+"say": "Of course there was.",
+"pause": 0.35
+},
+{
+"say": "It went up, over the trees, past the moon. And it was gone.",
+"pause": 0.4
+},
+{
+"say": "Back in the square, the whole town was staring at an empty pole. And they started to count. Ten! Nine! Eight!",
+"pause": 0.25
+},
+{
+"say": "The mayor looked at me. I looked at my shoes. Three! Two! One!",
+"pause": 0.35
+},
+{
+"say": "And the ball fell out of the sky, and landed right on the pole. On the exact second of midnight.",
+"pause": 0.4
+},
+{
+"say": "The crowd went wild. The mayor cried. He said it was the best one ever.",
+"pause": 0.45
+},
+{
+"say": "Then I looked at my phone. It was eleven o'clock.",
+"pause": 0.5
+},
+{
+"say": "Nobody had changed that clock since summer. It was one whole hour fast.",
+"pause": 0.4
+},
+{
+"say": "The mayor smiled, and handed me the rope. Great rehearsal, he said. Now do it again.",
+"pause": 0.9
+},
+{
+"say": "New story, tomorrow.",
+"pause": 1.6
+}
+],
+"cues": [
+[
+0,
+-0.1,
+"rumble",
+0.45
+],
+[
+0,
+2.4,
+"rumble",
+0.4
+],
+[
+1,
+2.1,
+"whoosh",
+0.25
+],
+[
+1,
+4.1,
+"ding",
+0.25
+],
+[
+2,
+2.9,
+"click",
+0.35
+],
+[
+3,
+2.3,
+"creak",
+0.35
+],
+[
+4,
+0,
+"crack",
+0.45
+],
+[
+4,
+0.38,
+"boing",
+0.4
+],
+[
+4,
+1.0,
+"whoosh",
+0.35
+],
+[
+4,
+1.9,
+"rumble",
+0.4
+],
+[
+4,
+2.3,
+"thud",
+0.4
+],
+[
+4,
+2.95,
+"thud",
+0.35
+],
+[
+5,
+0.1,
+"whoosh",
+0.4
+],
+[
+6,
+0.5,
+"crash",
+0.3
+],
+[
+6,
+0.9,
+"splash",
+0.4
+],
+[
+6,
+2.7,
+"bang",
+0.4
+],
+[
+6,
+3.0,
+"boing",
+0.35
+],
+[
+7,
+0.75,
+"bang",
+0.35
+],
+[
+7,
+1.0,
+"whistle",
+0.15
+],
+[
+7,
+2.35,
+"honk",
+0.35
+],
+[
+8,
+0.1,
+"rumble",
+0.45
+],
+[
+8,
+2.9,
+"boing",
+0.35
+],
+[
+8,
+4.2,
+"sad",
+0.2
+],
+[
+9,
+1.7,
+"ding",
+0.25
+],
+[
+10,
+0.1,
+"click",
+0.3
+],
+[
+11,
+0.5,
+"whoosh",
+0.5
+],
+[
+11,
+0.6,
+"boing",
+0.3
+],
+[
+11,
+3.1,
+"ding",
+0.3
+],
+[
+13,
+1.9,
+"click",
+0.4
+],
+[
+13,
+2.3,
+"click",
+0.4
+],
+[
+13,
+2.7,
+"click",
+0.4
+],
+[
+14,
+0.1,
+"whoosh",
+0.4
+],
+[
+14,
+1.45,
+"crash",
+0.45
+],
+[
+14,
+1.6,
+"boing",
+0.3
+],
+[
+14,
+1.9,
+"bell",
+0.35
+],
+[
+14,
+3.15,
+"boom",
+0.35
+],
+[
+14,
+3.6,
+"boom",
+0.35
+],
+[
+14,
+4.0,
+"boom",
+0.3
+],
+[
+14,
+4.0,
+"bell",
+0.25
+],
+[
+14,
+4.9,
+"cheer",
+0.25
+],
+[
+15,
+0,
+"cheer",
+0.32
+],
+[
+15,
+0.5,
+"boom",
+0.3
+],
+[
+15,
+1.3,
+"boom",
+0.25
+],
+[
+15,
+2.3,
+"cheer",
+0.2
+],
+[
+16,
+1.5,
+"sad",
+0.35
+],
+[
+17,
+0.6,
+"whoosh",
+0.2
+],
+[
+17,
+2.0,
+"hit",
+0.25
+],
+[
+18,
+2.3,
+"ding",
+0.2
+],
+[
+18,
+4.35,
+"rumble",
+0.5
+],
+[
+18,
+4.5,
+"honk",
+0.3
+]
+],
+"music_gap": [
+16,
+18
+]
+}
