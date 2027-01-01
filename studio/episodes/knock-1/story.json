@@ -1,0 +1,490 @@
+{
+ "title": [
+  "IT KNOCKED",
+  "ON OUR WINDOW"
+ ],
+ "part": "3 MILES UNDER THE SEA",
+ "end": [
+  "NEW STORY",
+  "TOMORROW"
+ ],
+ "end_small": "What is it counting to now?",
+ "lines": [
+  {
+   "say": "Something just knocked on our window. And we live three miles under the sea.",
+   "pause": 0.3
+  },
+  {
+   "say": "Five slow knocks. I looked out. Nothing. Just black water.",
+   "pause": 0.35
+  },
+  {
+   "say": "There were only three of us in that base. Me, the captain, and the cook. All inside.",
+   "pause": 0.3
+  },
+  {
+   "say": "The job was easy. Collect rocks. Clear old nets. Once, I cut a baby octopus loose.",
+   "pause": 0.35
+  },
+  {
+   "say": "The next night, same time, it knocked again. But only four.",
+   "pause": 1.5
+  },
+  {
+   "say": "It's just the pipes, said the captain. But pipes don't count.",
+   "pause": 0.35
+  },
+  {
+   "say": "Night three. Three knocks. So I switched on the big light.",
+   "pause": 0.45
+  },
+  {
+   "say": "It landed on an eye. As big as our front door.",
+   "pause": 0.5
+  },
+  {
+   "say": "It didn't attack. It just looked at me. Then it lifted one giant arm, and pointed straight up.",
+   "pause": 0.4
+  },
+  {
+   "say": "Night four. Two knocks. And this time, the floor shook.",
+   "pause": 0.5
+  },
+  {
+   "say": "That's when I understood. It wasn't knocking. It was counting down.",
+   "pause": 0.4
+  },
+  {
+   "say": "It took us a whole day to fix our old submarine. We were still climbing in, when we heard it.",
+   "pause": 0.95
+  },
+  {
+   "say": "One.",
+   "pause": 0.45
+  },
+  {
+   "say": "We broke away. And the whole sea floor cracked open, right under our base.",
+   "pause": 0.35
+  },
+  {
+   "say": "Our home dropped into the dark. And it was pulling us down with it.",
+   "pause": 0.35
+  },
+  {
+   "say": "Then something wrapped around us. And it carried us up. And up. All the way to the sun.",
+   "pause": 0.5
+  },
+  {
+   "say": "Why would it save us? Then I saw who was riding on its head.",
+   "pause": 0.35
+  },
+  {
+   "say": "The baby, from the net.",
+   "pause": 1.0
+  },
+  {
+   "say": "That night, we were safe on the rescue boat. I finally closed my eyes.",
+   "pause": 0.5
+  },
+  {
+   "say": "And then, from under the boat, five slow knocks.",
+   "pause": 2.3
+  },
+  {
+   "say": "New story, tomorrow.",
+   "pause": 1.6
+  }
+ ],
+ "cues": [
+  [
+   0,
+   -0.05,
+   "knock",
+   0.38
+  ],
+  [
+   0,
+   0.31,
+   "knock",
+   0.38
+  ],
+  [
+   0,
+   0.67,
+   "knock",
+   0.38
+  ],
+  [
+   0,
+   1.03,
+   "knock",
+   0.38
+  ],
+  [
+   0,
+   1.39,
+   "knock",
+   0.38
+  ],
+  [
+   0,
+   1.85,
+   "sonar",
+   0.3
+  ],
+  [
+   1,
+   1.72,
+   "swell",
+   0.06
+  ],
+  [
+   3,
+   0.3,
+   "bubbles",
+   0.21
+  ],
+  [
+   3,
+   4.21,
+   "crack",
+   0.16
+  ],
+  [
+   3,
+   4.46,
+   "bubbles",
+   0.24
+  ],
+  [
+   3,
+   4.61,
+   "ding",
+   0.2
+  ],
+  [
+   4,
+   3.4,
+   "knock",
+   0.6
+  ],
+  [
+   4,
+   3.73,
+   "knock",
+   0.6
+  ],
+  [
+   4,
+   4.06,
+   "knock",
+   0.6
+  ],
+  [
+   4,
+   4.39,
+   "knock",
+   0.6
+  ],
+  [
+   5,
+   1.79,
+   "scribble",
+   0.14
+  ],
+  [
+   6,
+   0.95,
+   "knock",
+   0.54
+  ],
+  [
+   6,
+   1.31,
+   "knock",
+   0.54
+  ],
+  [
+   6,
+   1.67,
+   "knock",
+   0.54
+  ],
+  [
+   6,
+   1.88,
+   "slam",
+   0.3
+  ],
+  [
+   6,
+   2.38,
+   "swell",
+   0.05
+  ],
+  [
+   7,
+   0.65,
+   "hit",
+   0.385
+  ],
+  [
+   7,
+   1.05,
+   "groan",
+   0.14
+  ],
+  [
+   8,
+   0.96,
+   "groan",
+   0.09
+  ],
+  [
+   8,
+   2.24,
+   "whoosh",
+   0.18
+  ],
+  [
+   8,
+   3.74,
+   "swell",
+   0.042
+  ],
+  [
+   9,
+   0.9,
+   "knock",
+   0.6
+  ],
+  [
+   9,
+   1.3,
+   "knock",
+   0.6
+  ],
+  [
+   9,
+   1.85,
+   "rumble",
+   0.33
+  ],
+  [
+   9,
+   2.1,
+   "bang",
+   0.25
+  ],
+  [
+   10,
+   2.88,
+   "scribble",
+   0.16
+  ],
+  [
+   10,
+   2.67,
+   "hit",
+   0.28
+  ],
+  [
+   11,
+   0.2,
+   "creak",
+   0.15
+  ],
+  [
+   11,
+   2.56,
+   "alarm",
+   0.07
+  ],
+  [
+   11,
+   3.76,
+   "alarm",
+   0.06
+  ],
+  [
+   11,
+   5.08,
+   "knock",
+   1.0
+  ],
+  [
+   11,
+   5.08,
+   "boom",
+   0.3
+  ],
+  [
+   12,
+   0.3,
+   "swell",
+   0.1
+  ],
+  [
+   13,
+   0,
+   "bubbles",
+   0.144
+  ],
+  [
+   13,
+   0.05,
+   "whoosh",
+   0.21
+  ],
+  [
+   13,
+   1.05,
+   "crash",
+   0.18
+  ],
+  [
+   13,
+   1.25,
+   "rumble",
+   0.198
+  ],
+  [
+   14,
+   0,
+   "rumble",
+   0.303
+  ],
+  [
+   14,
+   0.5,
+   "creak",
+   0.25
+  ],
+  [
+   14,
+   1.58,
+   "rumble",
+   0.275
+  ],
+  [
+   14,
+   1.68,
+   "alarm",
+   0.06
+  ],
+  [
+   15,
+   0.05,
+   "whoosh",
+   0.24
+  ],
+  [
+   15,
+   0.5,
+   "thud",
+   0.27
+  ],
+  [
+   15,
+   0.5,
+   "groan",
+   0.105
+  ],
+  [
+   15,
+   1.71,
+   "warm",
+   0.072
+  ],
+  [
+   15,
+   1.81,
+   "bubbles",
+   0.126
+  ],
+  [
+   15,
+   3.43,
+   "splash",
+   0.27
+  ],
+  [
+   15,
+   4.13,
+   "splash",
+   0.18
+  ],
+  [
+   16,
+   0.4,
+   "splash",
+   0.21
+  ],
+  [
+   16,
+   0.6,
+   "groan",
+   0.09
+  ],
+  [
+   16,
+   1.0,
+   "warm",
+   0.062
+  ],
+  [
+   17,
+   0,
+   "ding",
+   0.18
+  ],
+  [
+   17,
+   0.35,
+   "bubbles",
+   0.072
+  ],
+  [
+   18,
+   0,
+   "rain",
+   0.05
+  ],
+  [
+   19,
+   2.76,
+   "knock",
+   0.85
+  ],
+  [
+   19,
+   3.16,
+   "knock",
+   0.85
+  ],
+  [
+   19,
+   3.56,
+   "knock",
+   0.85
+  ],
+  [
+   19,
+   3.96,
+   "knock",
+   0.85
+  ],
+  [
+   19,
+   4.36,
+   "knock",
+   0.85
+  ],
+  [
+   19,
+   0,
+   "swell",
+   0.08
+  ]
+ ]
+}

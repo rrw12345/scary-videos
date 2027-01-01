@@ -1,6 +1,7 @@
 """python3 sound.py episodes/NAME -> mix.wav. Cues in story.json: [line, seconds_after_line_start, type, gain]
 "mood":"funny" plays a bouncy oom-pah band instead of the drone ("music_gap":[from line, to line] = silence for the joke) and adds
 sounds: whoosh rumble boing honk cheer boom bell sad
+under water: knock (deep tap on thick glass) bubbles groan (huge friendly creature) sonar warm (gentle chord, 7 s) alarm
 types: hit click swell creak thud crack ring slam bang rain ding splash whistle crash scribble;
 Optional "mood":"curious" adds a light plucked tune (until line "music_until") and softens the drone. swell gain ~.1, others ~.3-.5"""
 import sys,json,numpy as np,soundfile as sf
@@ -55,7 +56,17 @@ def boom():x=T(1.3);y=np.sin(2*np.pi*(62*x+2.5*(1-np.exp(-x*22))))*np.exp(-x*6)+
 def bell():x=T(2.8);return sum(a*np.sin(2*np.pi*f*x)*np.exp(-x*q) for f,a,q in((262,.5,1.1),(524,.35,1.6),(629,.25,2),(786,.2,2.4),(1048,.18,3),(1420,.08,5)))
 def sad():   # slide down
     x=T(1);f=420-230*x;return .6*np.sin(2*np.pi*np.cumsum(f*(1+.03*np.sin(2*np.pi*6*x)))/SR)*np.minimum(1,x/.05)*np.minimum(1,(1-x)/.2)
-F=dict(whoosh=whoosh,rumble=rumble,boing=boing,honk=honk,cheer=cheer,boom=boom,bell=bell,sad=sad,whistle=whistle,crash=crash,scribble=scribble,rain=rain,ding=ding,splash=splash,hit=hit,click=click,swell=swell,creak=creak,thud=thud,crack=crack,ring=ring,slam=slam,bang=bang)
+def knock():x=T(1.1);return 1.1*np.sin(2*np.pi*(74*x+2.2*(1-np.exp(-x*40))))*np.exp(-x*9)+.5*sum(a*np.sin(2*np.pi*f*x)*np.exp(-x*q) for f,a,q in((196,.8,9),(331,.5,12),(512,.25,18)))+.5*bp(nz(x),200,1400)*np.exp(-x*60)
+def bubbles(d=1.8):
+    y=np.zeros(int(d*SR))
+    for i in range(26):
+        a=int(r.uniform(0,d-.15)*SR);c=T(.11);f=r.uniform(300,900);y[a:a+len(c)]+=r.uniform(.2,.5)*np.sin(2*np.pi*(f*c+f*2.2*c*c))*np.exp(-c*30)*np.minimum(1,c/.004)
+    return y
+def groan(d=3):x=T(d);u=x/d;f=62+46*np.sin(np.pi*u)+5*np.sin(2*np.pi*3.1*x);q=2*np.pi*np.cumsum(f)/SR;return(.7*np.sin(q)+.45*np.sin(2*q)+.3*np.sin(3*q+1)+.15*np.sin(5*q))*np.sin(np.pi*u)**1.2
+def sonar():x=T(2.2);return np.sin(2*np.pi*880*x)*np.exp(-x*2.6)*np.minimum(1,x/.01)*.5+.2*np.sin(2*np.pi*886*x)*np.exp(-x*1.6)
+def warm(d=8):x=T(d);e=np.minimum(1,x/1.2)*np.minimum(1,(d-x)/2.2);return e*sum(a*np.sin(2*np.pi*f*x*(1+.0008*k)+k)*(.8+.2*np.sin(2*np.pi*(.3+.07*k)*x)) for k,(f,a) in enumerate([(130.8,.4),(196,.35),(261.6,.3),(329.6,.28),(392,.18),(523.3,.1),(659.3,.06)]))
+def alarm():x=T(1.2);return .5*np.sign(np.sin(2*np.pi*np.cumsum(np.where((x%.6)<.3,520,410))/SR))*np.minimum(1,(1.2-x)/.1)*.5
+F=dict(knock=knock,bubbles=bubbles,groan=groan,sonar=sonar,warm=warm,alarm=alarm,whoosh=whoosh,rumble=rumble,boing=boing,honk=honk,cheer=cheer,boom=boom,bell=bell,sad=sad,whistle=whistle,crash=crash,scribble=scribble,rain=rain,ding=ding,splash=splash,hit=hit,click=click,swell=swell,creak=creak,thud=thud,crack=crack,ring=ring,slam=slam,bang=bang)
 if MOOD=="curious":   # soft plucks, A minor pentatonic with a slow bass note
     stop=tl[ep.get("music_until",len(tl)-1)]["start"];b=.27;seq=[57,64,69,72,67,64,60,64,55,62,67,71,67,62,59,62]
     for i in range(int(stop/b)):

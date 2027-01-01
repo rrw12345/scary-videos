@@ -54,6 +54,16 @@
       "title": "I Dropped The New Year's Ball. Down A Hill. #funny #storytime #shorts",
       "video_id": "aoU4BcRdEAU",
       "slot": "evening"
+    },
+    {
+      "date": "2027-01-01",
+      "episode": "knock-1",
+      "story": "Five Knocks",
+      "part": 1,
+      "of": 1,
+      "title": "Something Knocked On Our Window. 3 Miles Under The Sea. #scifi #storytime #shorts",
+      "video_id": "OWsfoSCYxdw",
+      "slot": "evening"
     }
   ],
   "past_stories": [
@@ -74,6 +84,12 @@
       "kind": "funny, everything goes wrong",
       "idea": "A man's one job is lowering the New Year's ball. It rolls off down the hill and lands back on its pole at midnight. Twist: the town clock was never changed since summer, so it is only eleven and he must do it again.",
       "used": "New Year's Eve, clock tower, giant glitter ball, sled, bakery, marching band, tuba, snowman, ski jump, mayor, wrong clock, phone time"
+    },
+    {
+      "title": "Five Knocks",
+      "kind": "sci-fi / survival, emotional surprise",
+      "idea": "Something knocks on the window of a deep sea base: 5, 4, 3, 2, 1. A giant sea creature is counting down to the sea floor cracking open, and carries the crew up. Twist: it is the parent of the baby octopus the narrator cut from a net. Last beat: five new knocks under the rescue boat.",
+      "used": "undersea base, round window, giant octopus, baby octopus, net, submarine, tally board, countdown, lava crack, sunrise sea, rescue boat, captain, cook, pipes"
     }
   ],
   "ready": [],

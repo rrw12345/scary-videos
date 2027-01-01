@@ -53,6 +53,7 @@ and check everything before uploading, because there is no second try. A changed
 ## 2. Set up
 `cd studio && bash setup.sh`. It must print READY. (Run `voice.py` in the background: a full story takes about 3 minutes.)
 Moods for `story.json`: none = spooky drone, `curious` = light plucks, `funny` = bouncy band with comic sounds (see `episodes/ball-1`).
+Under water sounds (knock, bubbles, groan, sonar, warm), a giant and a baby octopus with curving arms, and a submarine are in `episodes/knock-1`.
 
 **Before writing a new story,** read `studio/insights.md` (what has been working) and `studio/ideas.md` (viewer ideas).
 The channel is TwistBox Stories. `render.py` adds the logo to the end card by itself.
